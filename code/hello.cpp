@@ -1,5 +1,8 @@
 #include <iostream>
-int main(){
-    std::cout<<"Hello World"<<std::endl;
+using namespace std;
+
+int main() {
+    cout << "Hello World!" << endl;
+    cout << "Week1 C++ Programming Experiment" << endl;
     return 0;
 }
