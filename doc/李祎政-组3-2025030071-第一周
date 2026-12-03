@@ -1,0 +1,45 @@
+https://github.com/2095180790-creator/week
+
+## 一、本周任务
+1. 完成 Windows 11 + Ubuntu 20.04 双系统的安装与启动切换。
+2. 学会 VSCode 的编程使用，安装并配置 C++ 开发环境。
+3. 学会使用 Git 进行基本的代码管理操作（init / add / commit / push）。
+4. 学习使用 Markdown 编写实验报告，并掌握基本的排版与图片插入。
+
+## 二、实现过程
+**1. 环境与平台**
+* 操作系统：Windows 11 + Ubuntu 20.04 双系统
+* 开发工具：VS Code、g++ 编译器、Git
+* 平台：GitHub
+
+**2. 关键步骤**
+* **双系统安装**：制作 U 盘启动盘，进入 BIOS 设置 UEFI 启动，手动划分 EFI、SWAP 和 EXT4 根目录分区，最终成功安装并配置了 GRUB 启动菜单。
+* **Ubuntu 基础配置**：将软件源更换为清华镜像源以提升下载速度；在终端使用 `sudo apt install build-essential gdb git` 安装了编译器和 Git 工具。
+* **VSCode 与 C++ 配置**：在 VSCode 中安装了 `C/C++ Extension Pack` 插件，编写了 Hello World 程序并成功运行。
+* **Git 操作**：在终端配置了全局用户名和邮箱，初始化本地仓库，提交了代码和报告，并成功推送到 GitHub 远程仓库。
+
+**3. 遇到的问题与解决办法**
+* **问题 1：VSCode 运行 C++ 报错 `launch: program '/home/lyz/hello' does not exist`。**
+  * **原因**：代码中将输出流 `cout` 误拼写成了 `count`，导致编译失败，未生成可执行文件。
+  * **解决**：查看终端编译报错信息，修正代码拼写后重新编译运行成功。
+* **问题 2：执行 `git init` 和 `git add .` 时路径错误。**
+  * **原因**：在系统的主目录（`~`）下直接执行了初始化，没有进入实际存放代码的子文件夹，这会导致误传系统所有文件。
+  * **解决**：通过 `pwd` 命令确认当前路径，使用 `rm -rf ~/.git` 清理了错误仓库，然后通过 `cd` 命令进入专门的作业文件夹重新初始化。
+* **问题 3：执行 `git push` 时报错 `无法读取远程仓库`。**
+  * **原因**：在 `git remote add origin` 时，误将 GitHub 的个人访问令牌（Token）当成了仓库的 HTTPS 网址填入。
+  * **解决**：使用 `git remote remove origin` 删除了错误配置，重新复制 GitHub 网页上的真实仓库 HTTPS 地址填入，并在密码处正确输入 Token，最终推送成功。
+
+## 三、结果展示
+
+**1. 双系统启动与桌面**
+成功安装双系统，并能正常进入 Ubuntu 桌面。
+![双系统启动菜单](images/IMG20261201155103.jpg)
+![Ubuntu桌面](images/mmexport1796261424185.jpg)
+
+**2. C++ 运行结果**
+在 VSCode 中成功编译并输出了 Hello World。
+![C++运行结果](images/IMG20261202103817.jpg)
+
+
+## 四、感悟心得
+通过本周的学习，我不仅成功搭建了 Linux 开发环境，还掌握了 VSCode 调试 C++ 的基本流程。在配置 Git 的过程中，我遇到了路径错误和 Token 误填等问题，但通过查阅资料和排查终端报错信息，我深刻理解了 Git “工作区、暂存区、本地仓库、远程仓库”的流转过程，也熟悉了 Linux 终端命令（如 `pwd`、`cd`、`ls`）的规范使用。Markdown 的语法简洁高效，非常适合编写技术文档。
